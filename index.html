@@ -110,6 +110,13 @@ figure img.tack{position:absolute;top:1px;left:50%;width:26px;height:auto;margin
 .bar.solid{background:url(tex/darkpage.jpg) center/cover,#17120f;box-shadow:0 8px 16px rgba(0,0,0,.45);padding:10px var(--gutter)}
 .bar .mini{height:24px;width:auto;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s}
 .bar.solid .mini{opacity:1;transform:none}
+.bar-left{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px)}
+.social{display:flex;align-items:center;gap:12px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.social a{display:inline-flex;align-items:center;justify-content:center;color:var(--cream);opacity:.85;text-decoration:none;transition:opacity .2s,color .2s}
+.social a:hover,.social a:focus-visible{opacity:1;color:var(--amber)}
+.social a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.social svg{width:21px;height:21px;display:block}
+.social .imdb{font:700 12.5px/1 var(--label);letter-spacing:.03em;padding:4px 5px 3px;border:1.6px solid currentColor;border-radius:3px}
 .bar nav{display:flex;gap:clamp(14px,2vw,28px);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
 .bar nav a{text-decoration:none;color:var(--cream);opacity:.82}
 .bar nav a:hover{opacity:1;color:var(--amber)}
@@ -292,7 +299,6 @@ section:not(.hero):not(.board){background:none}
 .notecard .hw{left:8%;right:8%;top:8%;bottom:16%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
 .notecard .hw .wo{display:block}
 .paperwrap{position:relative}
-.paperwrap>canvas.curl{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 .stmt .paperwrap{rotate:.4deg} .stmt .paperwrap .page{transform:none}
 .cs-wrap{rotate:.8deg} .cs-wrap .callsheet{transform:none;background:url(tex/crease-h5.png) 0 50%/100% 110px no-repeat,url(tex/page-edge.png) 0 0/100% 100% no-repeat,url(tex/paper-tall-v7.jpg) center/cover,#E9D9B8}
 .stmt-photos{min-height:1010px} .stmt .stmt-photos .sp4{top:610px} .stmt .stmt-photos .sp5{top:745px}
@@ -539,7 +545,10 @@ dialog.light{max-width:min(1400px,96vw)} dialog.light img{width:100%;height:auto
 </svg>
 
 <header class="bar" id="bar">
-  <a href="#top"><img class="mini" src="img/logo-amber.png" alt="AUTOFICTION"></a>
+  <div class="bar-left">
+    <span class="social"><a href="https://www.instagram.com/autofictionfilm/" target="_blank" rel="noopener" aria-label="AUTOFICTION on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="imdb" href="https://www.imdb.com/title/tt27550058/" target="_blank" rel="noopener" aria-label="AUTOFICTION on IMDb">IMDb</a></span>
+    <a href="#top"><img class="mini" src="img/logo-amber.png" alt="AUTOFICTION"></a>
+  </div>
   <nav aria-label="Sections">
     <a href="#film">The film</a><a href="#trailer">Trailer</a><a href="#characters">Characters</a><a href="#stills">Stills</a><a href="#statement">Statement</a><a href="#premiere" class="tix">Tickets</a>
   </nav>
@@ -662,13 +671,13 @@ dialog.light{max-width:min(1400px,96vw)} dialog.light img{width:100%;height:auto
           <figure class="photo print sp4 rise"><span class="tape short" style="top:-12px;left:36%;transform:rotate(4deg)"></span><img src="tex/prints/w58.webp" alt="Jacob, grinning" loading="lazy"></figure>
           <figure class="photo print sp5 rise"><span class="tape short" style="top:-12px;left:42%;transform:rotate(-3deg)"></span><img src="tex/prints/g84.webp" alt="The producer arrives" loading="lazy"></figure>
         </div>
-        <div class="shadow tornwrap paperwrap st-wrap rise"><div class="page paper worn" data-curl="58" data-corner="tr" data-seed="29" data-crease=".37">
+        <div class="shadow tornwrap paperwrap st-wrap rise"><div class="page paper worn" data-seed="29" data-crease=".37">
           <div class="phead"><span>Director’s statement</span><span>Draft</span><span class="no">3.</span></div>
           <p>Ten years ago a serendipitous encounter with an ex-girlfriend sparked the initial concept for a short film; two former lovers reunited by fate spend one last night together. It’s a familiar premise, but I believed the emotional impact of that evening could lend a particular sensitivity to the story. As we moved closer to production, I began to question whether the script I’d written truly reflected my memory of that night. Details had been altered, settings changed. I even rewrote the ending to have it feel more hopeful. I wasn’t just using my past as inspiration, <span class="hl">I was re-writing it.</span></p>
           <p>This gave rise to an idea that interested me far more than the initial concept. So instead, I decided to make a film about an artist blindsided by a memory he can’t fully accept, driven to rebuild it until the fiction collapses under the weight of truth. The last piece of the puzzle was accepting that to make this film honestly, I had to play the role myself; use my real name, my real identity and embrace the vulnerable and sometimes unlikeable aspects of my character.</p>
           <p>As a filmmaker, I’m drawn to uniquely personal stories that can only be told through cinema. With AUTOFICTION, that meant turning the camera on myself and allowing the filmmaking process to expose as much as it constructed. It’s the most vulnerable I’ve ever been in my work, and the most honest.</p>
           <div class="sig">Nick Paul White, writer and director</div>
-        </div><canvas class="curl" aria-hidden="true"></canvas></div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -696,7 +705,7 @@ dialog.light{max-width:min(1400px,96vw)} dialog.light img{width:100%;height:auto
         </div>
         <div class="info rise">
           <img class="laurel big" src="img/laurel.webp" alt="Official Selection, Lone Star Film Festival 2026">
-          <div class="shadow tornwrap paperwrap cs-wrap"><div class="callsheet paper worn" data-curl="46" data-corner="br" data-seed="61" data-crease=".5">
+          <div class="shadow tornwrap paperwrap cs-wrap"><div class="callsheet paper worn" data-seed="61" data-crease=".5">
             <div class="phead"><span>Call sheet</span><span>World premiere</span><span class="no">Fri 11/6</span></div>
             <dl>
               <dt>Event</dt><dd>20th Lone Star Film Festival</dd>
@@ -706,7 +715,7 @@ dialog.light{max-width:min(1400px,96vw)} dialog.light img{width:100%;height:auto
               <dt>Q&amp;A</dt><dd>Writer/director Nick Paul White and producer Kathryn Himoff, after the screening</dd>
             </dl>
             <a class="typedlink" href="https://lsff26.eventive.org/schedule/autofiction-6abc8140c08f027d74b2b454" target="_blank" rel="noopener">Get tickets →<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 90 4, 190 13, 297 6"/></svg></a>
-          </div><canvas class="curl" aria-hidden="true"></canvas></div>
+          </div></div>
           <div class="more"><img src="img/h-screenings.png" alt="Screenings" style="height:36px;width:auto;margin-bottom:10px">More dates to be announced.</div>
         </div>
       </div>
@@ -862,49 +871,8 @@ dialog.light{max-width:min(1400px,96vw)} dialog.light img{width:100%;height:auto
     const cy=h*(+(el.dataset.crease||.37)); [[0,cy],[w,cy]].forEach(([x,y])=>{ g.beginPath(); g.ellipse(x,y,2.2,1.6,0,0,7); g.fill(); });              // the fold nicks both edges
     for(let i=0,n=Math.round((w+h)*1.6);i<n;i++){ const [x,y]=onEdge(), dx=x===0?R()*2.4:x===w?-R()*2.4:0, dy=y===0?R()*2.4:y===h?-R()*2.4:0;
       g.globalAlpha=.25+R()*.6; g.fillRect(x+dx+(dy?(R()-.5)*3:0),y+dy+(dx?(R()-.5)*3:0),.6+R()*1.1,.6+R()*1.1); }
-    // curled corner: worked out for the bottom-right corner, then mirrored to the corner asked for (data-corner br|bl|tr|tl)
-    const cs=Math.min(+(el.dataset.curl||0),w*.1), cv=el.parentElement.querySelector('canvas.curl'), cn=el.dataset.corner||'br';
-    const fx=cn[1]==='l', fy=cn[0]==='t', mp=([x,y])=>[fx?w-x:x,fy?h-y:y];
-    let flap=null;
-    if(cs&&cv){
-      const C=[w,h], P1=[w-cs,h], P2=[w,h-cs*1.1], M=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2], Q=[M[0]+(C[0]-M[0])*.18,M[1]+(C[1]-M[1])*.18];
-      const d=[P2[0]-P1[0],P2[1]-P1[1]], t=((C[0]-P1[0])*d[0]+(C[1]-P1[1])*d[1])/(d[0]*d[0]+d[1]*d[1]), F=[P1[0]+t*d[0],P1[1]+t*d[1]];
-      const L=Math.hypot(C[0]-F[0],C[1]-F[1]), n=[(F[0]-C[0])/L,(F[1]-C[1])/L];          // n points from the corner into the page
-      g.globalAlpha=1; g.beginPath(); g.moveTo(...mp(P1)); g.quadraticCurveTo(...mp(Q),...mp(P2)); g.lineTo(...mp([w+6,P2[1]])); g.lineTo(...mp([w+6,h+6])); g.lineTo(...mp([P1[0],h+6])); g.closePath(); g.fill();
-      flap={P1,P2,Q,F,n,L};
-    }
     const url=`url(${c.toDataURL()})`; el.style.webkitMaskImage=url; el.style.maskImage=url; el.style.webkitMaskSize='100% 100%'; el.style.maskSize='100% 100%';
-    if(!flap) return;
-    cv.width=Math.round(w*k); cv.height=Math.round(h*k); cv.style.width=w+'px'; cv.style.height=h+'px';
-    const o=cv.getContext('2d'); o.setTransform(k,0,0,k,0,0); o.clearRect(0,0,w,h);
-    const {P1,P2,Q,F,n,L}=flap;
-    // the lifted corner: its own paper, foreshortened as it rises off the board (no fold-over), edges a little uneven
-    const sh=.8, C2=[F[0]-n[0]*L*sh,F[1]-n[1]*L*sh];
-    const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
-    let sd2=+(el.dataset.seed||29)+7; const R2=()=>{sd2=(sd2*16807)%2147483647;return (sd2-1)/2147483646};
-    const edge=(p,q)=>{ const out=[]; for(let i=1;i<=8;i++){ const t=i/8, m=lerp(p,q,t); out.push([m[0]+(R2()-.5)*.8,m[1]+(R2()-.5)*.8]); } return out; };
-    const tipR=2.6, e1=edge(P1,lerp(P1,C2,1-tipR/Math.hypot(C2[0]-P1[0],C2[1]-P1[1]))), e2=edge(lerp(P2,C2,1-tipR/Math.hypot(C2[0]-P2[0],C2[1]-P2[1])),P2);
-    const shape=()=>{ o.beginPath(); o.moveTo(...mp(P1)); e1.forEach(pt=>o.lineTo(...mp(pt))); o.quadraticCurveTo(...mp(C2),...mp(e2[0])); e2.forEach(pt=>o.lineTo(...mp(pt))); o.quadraticCurveTo(...mp(Q),...mp(P1)); o.closePath(); };
-    // soft shadow on the board under the raised paper, falling down like the page's own shadow
-    o.save(); shape(); o.shadowColor='rgba(0,0,0,.55)'; o.shadowBlur=9; o.shadowOffsetX=1.5; o.shadowOffsetY=5; o.fillStyle='#e3d4b4'; o.fill(); o.restore();
-    o.save(); shape(); o.clip();
-    if(paperImg.complete&&paperImg.naturalWidth){ const sc=Math.max(w/paperImg.naturalWidth,h/paperImg.naturalHeight), iw=paperImg.naturalWidth*sc, ih=paperImg.naturalHeight*sc; o.drawImage(paperImg,(w-iw)/2,(h-ih)/2,iw,ih); }
-    if(edgeImg.complete&&edgeImg.naturalWidth) o.drawImage(edgeImg,0,0,w,h);
-    // shading: a soft light along the bend, then the paper tilting away from the light toward its tip
-    const tip=mp(C2), fold=mp(F), gr=o.createLinearGradient(...fold,...tip);
-    gr.addColorStop(0,'rgba(255,250,236,.28)'); gr.addColorStop(.12,'rgba(255,250,236,.06)'); gr.addColorStop(.35,'rgba(60,40,18,0)'); gr.addColorStop(1,'rgba(60,40,18,.17)');
-    o.fillStyle=gr; o.fillRect(0,0,w,h); o.restore();
-    // the paper's cut edge catching light along the raised sides
-    o.save(); o.beginPath(); o.moveTo(...mp(P1)); e1.forEach(pt=>o.lineTo(...mp(pt))); o.quadraticCurveTo(...mp(C2),...mp(e2[0])); e2.forEach(pt=>o.lineTo(...mp(pt)));
-    o.strokeStyle='rgba(255,250,238,.22)'; o.lineWidth=.6; o.stroke(); o.restore();
-    // the page just inside the fold begins to bend up: a faint shade
-    const band=cs*.55, b1=[P1[0]-band,P1[1]], b2=[P2[0],P2[1]-band], qi=[Q[0]+n[0]*band,Q[1]+n[1]*band];
-    o.save(); o.beginPath(); o.moveTo(...mp(P1)); o.quadraticCurveTo(...mp(Q),...mp(P2)); o.lineTo(...mp(b2)); o.quadraticCurveTo(...mp(qi),...mp(b1)); o.closePath();
-    const gb=o.createLinearGradient(...mp(F),...mp([F[0]+n[0]*band,F[1]+n[1]*band])); gb.addColorStop(0,'rgba(74,50,24,.10)'); gb.addColorStop(1,'rgba(74,50,24,0)');
-    o.fillStyle=gb; o.fill(); o.restore();
   };
-  const edgeImg=new Image(); edgeImg.src='tex/page-edge.png';
-  const paperImg=new Image(); paperImg.src='tex/paper-tall-v7.jpg'; paperImg.onload=edgeImg.onload=()=>document.querySelectorAll('.worn').forEach(wear);
   const worn=[...document.querySelectorAll('.worn')]; let lastW=new Map();
   const ro=new ResizeObserver(es=>es.forEach(e=>{ const el=e.target, sz=el.offsetWidth+'x'+el.offsetHeight; if(lastW.get(el)!==sz){ lastW.set(el,sz); wear(el); } }));
   worn.forEach(el=>ro.observe(el));
